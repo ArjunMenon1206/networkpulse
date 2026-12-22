@@ -18,15 +18,26 @@ def create_access_token(data: dict) -> str:
     return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 
 def verify_access(token: str):
+    # try:
+    #     payload = jwt.decode(
+    #     token,
+    #     settings.SECRET_KEY,
+    #     algorithms=[settings.ALGORITHM]
+    # )
+    #     return payload
+
+    # except JWTError:
+    #     return None
     try:
         payload = jwt.decode(
-        token,
-        settings.SECRET_KEY,
-        algorithms=[settings.ALGORITHM]
-    )
+            token,
+            settings.SECRET_KEY,
+            algorithms=[settings.ALGORITHM]
+        )
+        print("JWT VERIFIED:", payload)
         return payload
 
-    except JWTError:
+    except JWTError as e:
+        print("JWT VERIFICATION ERROR:", repr(e))
         return None
-    
     

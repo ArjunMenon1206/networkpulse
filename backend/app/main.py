@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import auth
+from app.routers import auth, targets
 
 # Create FastAPI application
 app = FastAPI(
@@ -22,6 +22,10 @@ app.add_middleware(
 
 # Include authentication router
 app.include_router(auth.router)
+
+# Include targets router
+app.include_router(targets.router)
+
 
 #Health Check endpoint
 @app.get("/health")

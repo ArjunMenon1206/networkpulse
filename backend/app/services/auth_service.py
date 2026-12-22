@@ -1,5 +1,5 @@
 from app.models.user import User
-from app.db.base import db
+from app.db.base import SessionLocal as db
 from app.schemas.user import UserCreate
 from app.core.security import hash_password, verify_password
 from fastapi import Depends, HTTPException, status
