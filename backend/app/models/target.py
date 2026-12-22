@@ -7,3 +7,4 @@ class Target(Base):
     url = Column(String)
     interval = Column(Integer)
     owner_id = Column(Integer, ForeignKey("users.id"))
+    target_type = Column(String(10), nullable=False, default="HTTP")

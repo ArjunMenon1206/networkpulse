@@ -21,6 +21,7 @@ def create_target(
 ):
     target = Target(
         url = payload.url,
+        target_type = payload.target_type,
         interval = payload.interval,
         owner_id = current_user.id
     )
@@ -42,6 +43,26 @@ def get_targets(
 
     return targets
 
+
+@router.get('/{target_id}', response_model = TargetOut)
+def get_target(
+    target_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    target = db.query(Target).filter(
+        Target.target_id == target_id,
+        Target.owner_id == current_user.id
+    ).first()
+
+    if target is None:
+        raise HTTPException(
+            status_code = 404,
+            detail = "Target not found!"
+        )
+
+    return target    
+
 @router.delete("/{target_id}")
 def delete_target(
     target_id: int,
@@ -52,7 +73,6 @@ def delete_target(
         Target.target_id == target_id,
         Target.owner_id == current_user.id
     ).first()
-        # Your query here
 
     if target is None:
         raise HTTPException(
@@ -60,8 +80,6 @@ def delete_target(
             detail="Target not found"
         )
 
-    
-    # Commit database changes
     db.delete(target)
     db.commit()
 
@@ -88,6 +106,7 @@ def update_target(
 
     target.url = payload.url
     target.interval = payload.interval
+    target.target_type = payload.target_type
 
     db.commit()
     db.refresh(target)
